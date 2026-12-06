@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>微积分期末复习讲义 · Lecture 10–12</title>
+  <style>
+    /* ==========================================================================
+       1. 纸质讲义 / 苹果笔记视觉规范（零外部依赖，离线秒开）
+       ========================================================================== */
+    :root {
+      --paper: #FBFBF9;
+      --card: #FFFFFF;
+      --subtle: #F4F4F0;
+      --ink: #1F2933;
+      --ink-sec: #4B5563;
+      --ink-muted: #6B7280;
+      --line: #E5E7EB;
+      --line-strong: #D1D5DB;
+
+      --blue: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --blue-line: #BFDBFE;
+
+      --green: #047857;
+      --green-soft: #ECFDF5;
+      --green-line: #A7F3D0;
+
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-line: #FDE68A;
+
+      --red: #B91C1C;
+      --red-soft: #FEF2F2;
+      --red-line: #FECACA;
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-math: "STIXGeneral", "Times New Roman", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       2. 顶部吸顶导航栏
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 251, 249, 0.92);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      backdrop-filter: saturate(160%) blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .site-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .site-title span {
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-size: 13px;
+      margin-left: 6px;
+    }
+
+    .top-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-sec);
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .stat-pill b {
+      color: var(--blue);
+    }
+
+    .tool-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .tool-btn.ghost {
+      background: var(--card);
+      color: var(--ink-sec);
+      border-color: var(--line-strong);
+    }
+
+    .tool-btn:active { opacity: 0.8; }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink-sec);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 38px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
+
+    /* ==========================================================================
+       3. 主内容区与讲义卡片
+       ========================================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 72px;
+    }
+
+    .intro-note {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .intro-note h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .intro-note p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-sec);
+    }
+
+    .hidden-mod { display: none !important; }
+
+    .module-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 26px;
+    }
+
+    .module-card.done {
+      border-color: var(--green-line);
+    }
+
+    .mod-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mod-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-line);
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-right: 8px;
+    }
+
+    .mod-kicker.g12 {
+      color: var(--green);
+      background: var(--green-soft);
+      border-color: var(--green-line);
+    }
+
+    .mod-title {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.35;
+      display: inline;
+    }
+
+    /* 讲义正文与避坑提示 */
+    .notes-list {
+      margin: 0 0 18px;
+      padding-left: 20px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .notes-list li {
+      margin-bottom: 8px;
+    }
+
+    .trap-box {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-left: 3.5px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: #78350F;
+    }
+
+    .trap-box strong { color: var(--amber); }
+
+    /* ==========================================================================
+       4. 高清 SVG 动画实验区（iPad Safari 触控优化）
+       ========================================================================== */
+    .lab-box {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .lab-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .lab-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .lab-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .play-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--blue);
+      background: var(--blue);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 38px;
+      min-width: 86px;
+    }
+
+    .play-btn.playing {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .seg-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink-sec);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 38px;
+    }
+
+    .seg-btn.active {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 38px;
+    }
+
+    /* Safari 专属滑块样式，保证 iPad 手指好拖 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 135px;
+      height: 6px;
+      background: #D1D5DB;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+    }
+
+    .svg-frame {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .readout-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .readout {
+      flex: 1;
+      min-width: 135px;
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .readout span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .readout strong {
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .lab-note {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--ink-sec);
+      padding: 8px 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+
+    /* ILPET 拆解台 */
+    .ilpet-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .ilpet-cell {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-sec);
+    }
+
+    .ilpet-cell b {
+      display: block;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .ilpet-cell.is-u {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .ilpet-cell.is-u b { color: var(--blue); }
+
+    .ilpet-cell.is-dv {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .ilpet-cell.is-dv b { color: var(--amber); }
+
+    .ilpet-detail {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 14.5px;
+    }
+
+    .ilpet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .ilpet-kv {
+      background: var(--subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 13.5px;
+    }
+
+    /* ==========================================================================
+       5. 原生 HTML/CSS 数学公式排版（零外部依赖，绝不乱码）
+       ========================================================================== */
+    .math {
+      font-family: var(--font-math);
+      font-size: 17.5px;
+      line-height: 1.4;
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      gap: 3px;
+      color: var(--ink);
+    }
+
+    .math-sm { font-size: 15.5px; }
+    .math i { font-style: italic; }
+
+    .int-box {
+      display: inline-flex;
+      align-items: center;
+      margin-right: 2px;
+    }
+
+    .int-sym {
+      font-size: 26px;
+      line-height: 1;
+      transform: scaleY(1.12);
+      display: inline-block;
+    }
+
+    .int-lims {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 10.5px;
+      line-height: 1.05;
+      margin-left: 1px;
+      height: 28px;
+      text-align: left;
+    }
+
+    .lim-op {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      margin-right: 4px;
+    }
+
+    .lim-op .lim-sub { font-size: 10.5px; margin-top: 2px; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.86em;
+      line-height: 1.15;
+    }
+
+    .frac .num { border-bottom: 1.2px solid currentColor; padding: 0 4px 1px; }
+    .frac .den { padding: 1px 4px 0; }
+
+    .sqrt-box { display: inline-flex; align-items: center; }
+    .sqrt-rad { font-size: 1.14em; margin-right: -1px; }
+    .sqrt-in { border-top: 1.2px solid currentColor; padding: 0 3px; line-height: 1.25; }
+
+    .math sup { font-size: 0.68em; vertical-align: super; line-height: 0; }
+    .math sub { font-size: 0.68em; vertical-align: sub; line-height: 0; }
+
+    /* ==========================================================================
+       6. 讲义原题自测区
+       ========================================================================== */
+    .quiz-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: var(--paper);
+      margin-bottom: 14px;
+    }
+
+    .quiz-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .quiz-q {
+      margin: 0 0 12px;
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .opt-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--card);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 10px;
+      min-height: 46px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .opt-btn:hover { border-color: var(--blue); }
+    .opt-btn.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .opt-btn.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+    .quiz-fb {
+      font-size: 13.5px;
+      font-weight: 600;
+      min-height: 20px;
+      margin-bottom: 8px;
+    }
+    .quiz-fb.ok { color: var(--green); }
+    .quiz-fb.err { color: var(--red); }
+
+    .exp-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .exp-body {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--blue);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--ink-sec);
+    }
+
+    .exp-body.open { display: block; }
+
+    .mod-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      margin-top: 8px;
+    }
+
+    .done-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 38px;
+    }
+
+    .done-btn.checked {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       7. 考前公式速查表弹窗
+       ========================================================================== */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 41, 51, 0.45);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-mask.open { display: flex; }
+
+    .modal-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      max-width: 780px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 22px;
+      border: 1px solid var(--line);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-top h3 { margin: 0; font-size: 17.5px; }
+
+    .close-x {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--line);
+      background: var(--subtle);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .sheet-sec {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--blue);
+      margin: 14px 0 8px;
+    }
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .sheet-cell {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .sheet-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 700px) {
+      .module-card { padding: 18px 14px; }
+      .quiz-opts, .ilpet-grid { grid-template-columns: 1fr; }
+      .sheet-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部吸顶导航栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="site-title">微积分期末复习讲义 <span>Lecture 10–12 核心精讲</span></div>
+        <div class="top-tools">
+          <span class="stat-pill">进度 <b id="progStat">0/6</b></span>
+          <span class="stat-pill">正确率 <b id="accStat">0/13</b></span>
+          <button class="tool-btn ghost" onclick="resetAll()">重置练习</button>
+          <button class="tool-btn" onclick="openSheet()">考前公式速查表</button>
+        </div>
+      </div>
+      <div class="filter-row" role="tablist">
+        <button class="filter-btn active" data-f="all" onclick="filterMods('all')">全部模块 (6)</button>
+        <button class="filter-btn" data-f="l10" onclick="filterMods('l10')">第 10 讲 · 4.10 / 5.1–5.2</button>
+        <button class="filter-btn" data-f="l11" onclick="filterMods('l11')">第 11 讲 · 5.3–5.4</button>
+        <button class="filter-btn" data-f="l12" onclick="filterMods('l12')">第 12 讲 · 5.5 / 7.1–7.2</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro-note">
+      <h1>把这 6 个模块看懂、13 道原题做顺，期末积分至少稳拿 80%</h1>
+      <p>这份讲义直接对照 Lecture 10–12 的 PPT 提炼，去掉了冗长的证明，只留最直白的几何直觉、考试高频套路和容易丢分的坑。每个图示都可以点「播放」自动演示，也可以用手直接拖滑块。</p>
+    </section>
+
+    <!-- ========================================================================
+         模块 1（第 10 讲 · 4.10）：原函数、不定积分与凑微分
+         ======================================================================== -->
+    <article class="module-card" id="mod1" data-lec="l10">
+      <div class="mod-head">
+        <div>
+          <span class="mod-kicker">第 10 讲 · 4.10</span>
+          <h2 class="mod-title">原函数、不定积分与凑微分</h2>
+        </div>
+      </div>
+
+      <ul class="notes-list">
+        <li><strong>本质就是倒着求导</strong>：已知 <span class="math math-sm"><i>f</i>(<i>x</i>)</span>，找一个 <span class="math math-sm"><i>F</i>(<i>x</i>)</span> 使得 <span class="math math-sm"><i>F</i>'(<i>x</i>) = <i>f</i>(<i>x</i>)</span>。</li>
+        <li><strong>为什么必须加 + C</strong>：曲线整条上下平移，高度变了，但每一点的切线坡度（导数）完全不变。所以原函数有无穷多个，相差一个常数 <i>C</i>。</li>
+        <li><strong>假分式先长除</strong>：遇到分式积分，先看分子和分母的最高次幂。只要分子次数 ≥ 分母次数，二话不说先做多项式除法，拆成“多项式 + 真分式”。</li>
+        <li><strong>凑微分（u-换元）核心口诀</strong>：<strong>找谁的导数藏在旁边</strong>。看到 <span class="math math-sm"><i>g</i>(<i>x</i>)</span> 和它的导数 <span class="math math-sm"><i>g</i>'(<i>x</i>)</span> 同时出现，直接设 <span class="math math-sm"><i>u</i> = <i>g</i>(<i>x</i>)</span>，把 <span class="math math-sm"><i>g</i>'(<i>x</i>)<i>dx</i></span> 打包成 <span class="math math-sm"><i>du</i></span>。</li>
+      </ul>
+
+      <div class="trap-box">
+        <strong>常见丢分坑：</strong>① 不定积分最后漏写 <strong>+ C</strong> 会直接扣分；② <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span>(1/<i>x</i>)<i>dx</i> = ln|<i>x</i>| + <i>C</i></span> 里的<strong>绝对值</strong>不能漏；③ 幂函数法则对 <span class="math math-sm"><i>r</i> = −1</span> 不适用。
+      </div>
+
+      <!-- SVG 动画 1：F(x) = x^2 + C -->
+      <div class="lab-box">
+        <div class="lab-bar">
+          <span class="lab-title">图解 1：F(x) = x² + C 平移时，x = 1 处切线斜率恒为 2</span>
+          <div class="lab-controls">
+            <button class="play-btn" id="play1" onclick="togglePlay(1)">▶ 播放</button>
+            <label class="slider-wrap">
+              C = <strong id="val1" style="color:var(--blue); min-width:36px;">0.0</strong>
+              <input type="range" id="sl1" min="-4" max="4" step="0.1" value="0" />
+            </label>
+          </div>
+        </div>
+        <div class="svg-frame">
+          <svg id="svg1" viewBox="0 0 560 240" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="readout-row">
+            <div class="readout"><span>当前曲线</span><strong id="eq1">F(x) = x² + 0.0</strong></div>
+            <div class="readout"><span>x = 1 处切线斜率 F'(1)</span><strong style="color:var(--amber);">恒等于 2.00</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 题 1 -->
+      <div class="quiz-card">
+        <div class="quiz-meta">原题 1 · 假分式长除法</div>
+        <p class="quiz-q">求不定积分 <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span><span class="frac"><span class="num"><i>x</i><sup>2</sup> − <i>x</i></span><span class="den"><i>x</i> + 1</span></span> <i>dx</i></span>：</p>
+        <div class="quiz-opts" data-q="1" data-ans="B">
+          <button class="opt-btn" data-opt="A">A. <span class="math math-sm"><span class="frac"><span class="num"><i>x</i><sup>2</sup></span><span class="den">2</span></span> + 2<i>x</i> − 2ln|<i>x</i>+1| + <i>C</i></span></button>
+          <button class="opt-btn" data-opt="B">B. <span class="math math-sm"><span class="frac"><span class="num"><i>x</i><sup>2</sup></span><span class="den">2</span></span> − 2<i>x</i> + 2ln|<i>x</i>+1| + <i>C</i></span></button>
+          <button class="opt-btn" data-opt="C">C. <span class="math math-sm"><i>x</i><sup>2</sup> − 2<i>x</i> + ln|<i>x</i>+1| + <i>C</i></span></button>
+          <button class="opt-btn" data-opt="D">D. <span class="math math-sm"><span class="frac"><span class="num"><i>x</i><sup>2</sup></span><span class="den">2</span></span> − <i>x</i> + 2ln|<i>x</i>+1| + <i>C</i></span></button>
+        </div>
+        <div class="quiz-fb" id="fb1"></div>
+        <button class="exp-btn" onclick="toggleExp('exp1', this)">查看解析</button>
+        <div class="exp-body" id="exp1">
+          分子 2 次 ≥ 分母 1 次，先拆项：<span class="math math-sm"><i>x</i><sup>2</sup> − <i>x</i> = (<i>x</i>+1)(<i>x</i>−2) + 2</span>，所以被积函数变成 <span class="math math-sm"><i>x</i> − 2 + <span class="frac"><span class="num">2</span><span class="den"><i>x</i>+1</span></span></span>。逐项积分直接得到 <strong>x²/2 − 2x + 2ln|x + 1| + C</strong>，选 B。
+        </div>
+      </div>
+
+      <!-- 题 2 -->
+      <div class="quiz-card">
+        <div class="quiz-meta">原题 2 · 凑微分（u-换元）</div>
+        <p class="quiz-q">求不定积分 <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span><span class="frac"><span class="num"><i>x</i></span><span class="den">10 − <i>x</i><sup>2</sup></span></span> <i>dx</i></span>：</p>
+        <div class="quiz-opts" data-q="2" data-ans="C">
+          <button class="opt-btn" data-opt="A">A. <span class="math math-sm">ln|10 − <i>x</i><sup>2</sup>| + <i>C</i></span></button>
+          <button class="opt-btn" data-opt="B">B. <span class="math math-sm"><span class="frac"><span class="num">1</span><span class="den">2</span></span>ln|10 − <i>x</i><sup>2</sup>| + <i>C</i></span></button>
+          <button class="opt-btn" data-opt="C">C. <span class="math math-sm">−<span class="frac"><span class="num">1</span><span class="den">2</span></span>ln|10 − <i>x</i><sup>2</sup>| + <i>C</i></span></button>
+          <button class="opt-btn" data-opt="D">D. <span class="math math-sm">−2ln|10 − <i>x</i><sup>2</sup>| + <i>C</i></span></button>
+        </div>
+        <div class="quiz-fb" id="fb2"></div>
+        <button class="exp-btn" onclick="toggleExp('exp2', this)">查看解析</button>
+        <div class="exp-body" id="exp2">
+          分母 <span class="math math-sm">10 − <i>x</i><sup>2</sup></span> 求导是 <span class="math math-sm">−2<i>x</i></span>，正好和分子里的 <i>x</i> 差一个系数 −1/2。设 <span class="math math-sm"><i>u</i> = 10 − <i>x</i><sup>2</sup></span>，则 <span class="math math-sm"><i>x dx</i> = −(1/2)<i>du</i></span>，原式 = <span class="math math-sm">−(1/2)<span class="int-box"><span class="int-sym">∫</span></span>(1/<i>u</i>)<i>du</i> = </span><strong>−1/2 ln|10 − x²| + C</strong>，选 C。
+        </div>
+      </div>
+
+      <div class="mod-footer">
+        <button class="done-btn" id="done1" onclick="toggleDone(1)">标记本节已掌握</button>
+      </div>
+    </article>
+
+    <!-- ========================================================================
+         模块 2（第 10 讲 · 5.1–5.2）：黎曼和、定积分与有向面积
+         ======================================================================== -->
+    <article class="module-card" id="mod2" data-lec="l10">
+      <div class="mod-head">
+        <div>
+          <span class="mod-kicker">第 10 讲 · 5.1–5.2</span>
+          <h2 class="mod-title">黎曼和、定积分与有向面积</h2>
+        </div>
+      </div>
+
+      <ul class="notes-list">
+        <li><strong>曲边面积怎么算</strong>：四步走——把区间切碎（分割）→ 每段用小矩形代替（近似）→ 全部加起来（求和）→ 切到无限细（取极限）。</li>
+        <li><strong>定积分是有向面积</strong>：<span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span><i>b</i></span><span><i>a</i></span></span></span><i>f</i>(<i>x</i>)<i>dx</i> = <i>A</i><sub>上</sub> − <i>A</i><sub>下</sub></span>。图像在 x 轴上方算正，下方算负。</li>
+        <li><strong>必记三条性质</strong>：① 上下限互换要加负号；② 区间可加性 <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span><i>c</i></span><span><i>a</i></span></span></span> = <span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span><i>b</i></span><span><i>a</i></span></span></span> + <span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span><i>c</i></span><span><i>b</i></span></span></span></span>（拆绝对值必用）；③ 有界性：若 <span class="math math-sm"><i>m</i> ≤ <i>f</i>(<i>x</i>) ≤ <i>M</i></span>，则 <span class="math math-sm"><i>m</i>(<i>b</i>−<i>a</i>) ≤ <span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span><i>b</i></span><span><i>a</i></span></span></span><i>f</i> ≤ <i>M</i>(<i>b</i>−<i>a</i>)</span>。</li>
+      </ul>
+
+      <!-- SVG 动画 2：黎曼和 -->
+      <div class="lab-box">
+        <div class="lab-bar">
+          <span class="lab-title">图解 2：黎曼和逼近 y = x² 在 [0, 2] 下的面积</span>
+          <div class="lab-controls">
+            <button class="play-btn" id="play2" onclick="togglePlay(2)">▶ 播放</button>
+            <button class="seg-btn active" id="m2L" onclick="setRiemannSide('left')">左端点</button>
+            <button class="seg-btn" id="m2R" onclick="setRiemannSide('right')">右端点</button>
+            <label class="slider-wrap">
+              n = <strong id="val2" style="color:var(--blue); min-width:24px;">6</strong>
+              <input type="range" id="sl2" min="2" max="40" step="1" value="6" />
+            </label>
+          </div>
+        </div>
+        <div class="svg-frame">
+          <svg id="svg2" viewBox="0 0 560 240" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="readout-row">
+            <div class="readout"><span>当前矩形总面积</span><strong id="rSum" style="color:var(--blue);">1.8519</strong></div>
+            <div class="readout"><span>真实精确面积 (8/3)</span><strong style="color:var(--green);">2.6667</strong></div>
+            <div class="readout"><span>当前误差</span><strong id="rErr" style="color:var(--amber);">0.8148</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG 动画 3：有向面积 sin(x) -->
+      <div class="lab-box">
+        <div class="lab-bar">
+          <span class="lab-title">图解 3：有向面积 — 为什么 ∫₀²ᵖⁱ sin x dx = 0</span>
+          <div class="lab-controls">
+            <button class="play-btn" id="play3" onclick="togglePlay(3)">▶ 播放</button>
+            <label class="slider-wrap">
+              上限 b = <strong id="val3" style="color:var(--blue); min-width:44px;">2.00π</strong>
+              <input type="range" id="sl3" min="0" max="6.2832" step="0.05" value="6.2832" />
+            </label>
+          </div>
+        </div>
+        <div class="svg-frame">
+          <svg id="svg3" viewBox="0 0 560 220" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="readout-row">
+            <div class="readout"><span>上方正面积 (+)</span><strong id="sPos" style="color:var(--blue);">+2.000</strong></div>
+            <div class="readout"><span>下方负面积 (−)</span><strong id="sNeg" style="color:var(--red);">−2.000</strong></div>
+            <div class="readout"><span>定积分净值</span><strong id="sNet">0.000</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 题 3 -->
+      <div class="quiz-card">
+        <div class="quiz-meta">原题 3 · 几何意义直接算</div>
+        <p class="quiz-q">用几何意义求 <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>1</span><span>0</span></span></span><span class="sqrt-box"><span class="sqrt-rad">√</span><span class="sqrt-in">1 − <i>x</i><sup>2</sup></span></span> <i>dx</i></span>：</p>
+        <div class="quiz-opts" data-q="3" data-ans="B">
+          <button class="opt-btn" data-opt="A">A. <span class="math math-sm"><span class="frac"><span class="num">π</span><span class="den">2</span></span></span></button>
+          <button class="opt-btn" data-opt="B">B. <span class="math math-sm"><span class="frac"><span class="num">π</span><span class="den">4</span></span></span></button>
+          <button class="opt-btn" data-opt="C">C. <span class="math math-sm">π</span></button>
+          <button class="opt-btn" data-opt="D">D. <span class="math math-sm">1</span></button>
+        </div>
+        <div class="quiz-fb" id="fb3"></div>
+        <button class="exp-btn" onclick="toggleExp('exp3', this)">查看解析</button>
+        <div class="exp-body" id="exp3">
+          别去硬求原函数。<span class="math math-sm"><i>y</i> = √(1 − <i>x</i><sup>2</sup>)</span> 是半径为 1 的上半圆，区间 [0, 1] 刚好切出第一象限的四分之一圆，面积 = π·1² / 4 = <strong>π/4</strong>，选 B。
+        </div>
+      </div>
+
+      <!-- 题 4 -->
+      <div class="quiz-card">
+        <div class="quiz-meta">原题 4 · 区间可加性拆绝对值</div>
+        <p class="quiz-q">求 <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>2</span><span>−1</span></span></span>|<i>x</i>| <i>dx</i></span>：</p>
+        <div class="quiz-opts" data-q="4" data-ans="C">
+          <button class="opt-btn" data-opt="A">A. <span class="math math-sm"><span class="frac"><span class="num">3</span><span class="den">2</span></span></span></button>
+          <button class="opt-btn" data-opt="B">B. <span class="math math-sm">2</span></button>
+          <button class="opt-btn" data-opt="C">C. <span class="math math-sm"><span class="frac"><span class="num">5</span><span class="den">2</span></span></span></button>
+          <button class="opt-btn" data-opt="D">D. <span class="math math-sm">3</span></button>
+        </div>
+        <div class="quiz-fb" id="fb4"></div>
+        <button class="exp-btn" onclick="toggleExp('exp4', this)">查看解析</button>
+        <div class="exp-body" id="exp4">
+          在 0 点拆成两段：[−1, 0] 是底 1 高 1 的直角三角形（面积 1/2），[0, 2] 是底 2 高 2 的直角三角形（面积 2），加起来是 1/2 + 2 = <strong>5/2</strong>，选 C。
+        </div>
+      </div>
+
+      <div class="mod-footer">
+        <button class="done-btn" id="done2" onclick="toggleDone(2)">标记本节已掌握</button>
+      </div>
+    </article>
+
+    <!-- ========================================================================
+         模块 3（第 11 讲 · 5.3）：微积分第一基本定理 (FFTC)
+         ======================================================================== -->
+    <article class="module-card" id="mod3" data-lec="l11">
+      <div class="mod-head">
+        <div>
+          <span class="mod-kicker">第 11 讲 · 5.3</span>
+          <h2 class="mod-title">微积分第一基本定理 (FFTC)</h2>
+        </div>
+      </div>
+
+      <ul class="notes-list">
+        <li><strong>核心结论</strong>：变上限积分 <span class="math math-sm"><i>A</i>(<i>x</i>) = <span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span><i>x</i></span><span><i>a</i></span></span></span><i>f</i>(<i>t</i>)<i>dt</i></span> 求导，直接把被积函数里的 <i>t</i> 换成 <i>x</i>，结果就是 <strong>f(x)</strong>。</li>
+        <li><strong>万能复合公式（链式法则）</strong>：<span class="math math-sm"><span class="frac"><span class="num"><i>d</i></span><span class="den"><i>dx</i></span></span><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span><i>g</i>(<i>x</i>)</span><span><i>h</i>(<i>x</i>)</span></span></span><i>f</i>(<i>t</i>)<i>dt</i> = <i>f</i>(<i>g</i>(<i>x</i>))·<i>g</i>'(<i>x</i>) − <i>f</i>(<i>h</i>(<i>x</i>))·<i>h</i>'(<i>x</i>)</span>。记住：<strong>下限带 x 要加负号，上下限是函数要乘以各自导数</strong>。</li>
+        <li><strong>考场高频组合</strong>：看到极限里带变上限积分，先看是不是 <strong>0/0 型</strong>，是就直接洛必达法则 + FFTC 脱掉积分号。</li>
+      </ul>
+
+      <!-- SVG 动画 4：面积累积扫描仪 -->
+      <div class="lab-box">
+        <div class="lab-bar">
+          <span class="lab-title">图解 4：面积累积扫描仪 — 面积增长速度 = 当前边界高度 f(x)</span>
+          <div class="lab-controls">
+            <button class="play-btn" id="play4" onclick="togglePlay(4)">▶ 播放</button>
+            <label class="slider-wrap">
+              x = <strong id="val4" style="color:var(--blue); min-width:34px;">1.50</strong>
+              <input type="range" id="sl4" min="0.2" max="2.8" step="0.04" value="1.5" />
+            </label>
+          </div>
+        </div>
+        <div class="svg-frame">
+          <svg id="svg4" viewBox="0 0 560 230" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="readout-row">
+            <div class="readout"><span>当前边界高度 f(x)</span><strong id="f4H" style="color:var(--amber);">1.40</strong></div>
+            <div class="readout"><span>新增窄条 ΔA ≈ f(x)·Δx</span><strong>面积变化率 A'(x) = f(x)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 题 5 -->
+      <div class="quiz-card">
+        <div class="quiz-meta">原题 5 · 双变限积分求导</div>
+        <p class="quiz-q">求 <span class="math math-sm"><span class="frac"><span class="num"><i>d</i></span><span class="den"><i>dx</i></span></span> [<span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>tan <i>x</i></span><span><i>x</i><sup>2</sup></span></span></span>(<i>t</i><sup>2</sup> − 1) <i>dt</i>]</span>：</p>
+        <div class="quiz-opts" data-q="5" data-ans="A">
+          <button class="opt-btn" data-opt="A">A. <span class="math math-sm">(tan<sup>2</sup><i>x</i> − 1)sec<sup>2</sup><i>x</i> − 2<i>x</i>(<i>x</i><sup>4</sup> − 1)</span></button>
+          <button class="opt-btn" data-opt="B">B. <span class="math math-sm">(tan<sup>2</sup><i>x</i> − 1) − (<i>x</i><sup>4</sup> − 1)</span></button>
+          <button class="opt-btn" data-opt="C">C. <span class="math math-sm">(tan<sup>2</sup><i>x</i> − 1)sec<sup>2</sup><i>x</i> + 2<i>x</i>(<i>x</i><sup>4</sup> − 1)</span></button>
+          <button class="opt-btn" data-opt="D">D. <span class="math math-sm">(tan <i>x</i> − 1)sec<sup>2</sup><i>x</i> − 2<i>x</i>(<i>x</i><sup>2</sup> − 1)</span></button>
+        </div>
+        <div class="quiz-fb" id="fb5"></div>
+        <button class="exp-btn" onclick="toggleExp('exp5', this)">查看解析</button>
+        <div class="exp-body" id="exp5">
+          上限 <span class="math math-sm">tan <i>x</i></span> 代入 <span class="math math-sm"><i>t</i><sup>2</sup>−1</span> 再乘以 <span class="math math-sm">(tan <i>x</i>)' = sec<sup>2</sup><i>x</i></span>；减去下限 <span class="math math-sm"><i>x</i><sup>2</sup></span> 代入得 <span class="math math-sm">(<i>x</i><sup>4</sup>−1)</span> 再乘以 <span class="math math-sm">(<i>x</i><sup>2</sup>)' = 2<i>x</i></span>。选 A。
+        </div>
+      </div>
+
+      <!-- 题 6 -->
+      <div class="quiz-card">
+        <div class="quiz-meta">原题 6 · 洛必达 + FFTC</div>
+        <p class="quiz-q">求极限 <span class="math math-sm"><span class="lim-op"><span>lim</span><span class="lim-sub"><i>x</i>→0<sup>+</sup></span></span><span class="frac"><span class="num"><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span><i>x</i></span><span>0</span></span></span><span class="sqrt-box"><span class="sqrt-rad">√</span><span class="sqrt-in"><i>t</i></span></span> sin(<span class="sqrt-box"><span class="sqrt-rad">√</span><span class="sqrt-in"><i>t</i></span></span>) <i>dt</i></span><span class="den"><i>x</i><sup>2</sup></span></span></span>：</p>
+        <div class="quiz-opts" data-q="6" data-ans="C">
+          <button class="opt-btn" data-opt="A">A. <span class="math math-sm">0</span></button>
+          <button class="opt-btn" data-opt="B">B. <span class="math math-sm">1</span></button>
+          <button class="opt-btn" data-opt="C">C. <span class="math math-sm"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span></button>
+          <button class="opt-btn" data-opt="D">D. <span class="math math-sm">2</span></button>
+        </div>
+        <div class="quiz-fb" id="fb6"></div>
+        <button class="exp-btn" onclick="toggleExp('exp6', this)">查看解析</button>
+        <div class="exp-body" id="exp6">
+          0/0 型直接洛必达：分子求导得 <span class="math math-sm">√<i>x</i> sin(√<i>x</i>)</span>，分母求导得 <span class="math math-sm">2<i>x</i></span>。上下约掉一个 <span class="math math-sm">√<i>x</i></span>，变成 <span class="math math-sm">sin(√<i>x</i>) / (2√<i>x</i>) → </span><strong>1/2</strong>，选 C。
+        </div>
+      </div>
+
+      <div class="mod-footer">
+        <button class="done-btn" id="done3" onclick="toggleDone(3)">标记本节已掌握</button>
+      </div>
+    </article>
+
+    <!-- ========================================================================
+         模块 4（第 11 讲 · 5.4）：牛顿-莱布尼茨公式 (SFTC) 与定积分换元
+         ======================================================================== -->
+    <article class="module-card" id="mod4" data-lec="l11">
+      <div class="mod-head">
+        <div>
+          <span class="mod-kicker">第 11 讲 · 5.4</span>
+          <h2 class="mod-title">牛顿-莱布尼茨公式 (SFTC) 与定积分换元</h2>
+        </div>
+      </div>
+
+      <ul class="notes-list">
+        <li><strong>算定积分的终极捷径</strong>：随便找一个原函数 <span class="math math-sm"><i>F</i>(<i>x</i>)</span>，直接算 <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span><i>b</i></span><span><i>a</i></span></span></span><i>f</i>(<i>x</i>)<i>dx</i> = <i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>)</span>，常数 <i>C</i> 会自动抵消。</li>
+        <li><strong>定积分换元铁律：“换元必换限，换完不回代”</strong>：一旦设了 <span class="math math-sm"><i>u</i> = <i>g</i>(<i>x</i>)</span>，立刻把原来的上下限 <i>a</i>、<i>b</i> 代进 <span class="math math-sm"><i>g</i>(<i>x</i>)</span> 算出新的 <i>u</i> 上下限 <span class="math math-sm"><i>g</i>(<i>a</i>)</span> 和 <span class="math math-sm"><i>g</i>(<i>b</i>)</span>，之后彻底告别 <i>x</i>，直接在 <i>u</i> 里算完。</li>
+      </ul>
+
+      <div class="trap-box">
+        <strong>常见丢分坑：</strong>换了变量 <i>u</i> 却忘了换上下限，导致算到一半把 <i>x</i> 的限代进了 <i>u</i> 的表达式里——这是期末卷面上最冤枉的失分点。
+      </div>
+
+      <!-- 题 7 -->
+      <div class="quiz-card">
+        <div class="quiz-meta">原题 7 · 定积分换元（多项式分母）</div>
+        <p class="quiz-q">求 <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>1</span><span>0</span></span></span><span class="frac"><span class="num"><i>x</i> + 1</span><span class="den">(<i>x</i><sup>2</sup> + 2<i>x</i> + 6)<sup>2</sup></span></span> <i>dx</i></span>：</p>
+        <div class="quiz-opts" data-q="7" data-ans="A">
+          <button class="opt-btn" data-opt="A">A. <span class="math math-sm"><span class="frac"><span class="num">1</span><span class="den">36</span></span></span></button>
+          <button class="opt-btn" data-opt="B">B. <span class="math math-sm"><span class="frac"><span class="num">1</span><span class="den">18</span></span></span></button>
+          <button class="opt-btn" data-opt="C">C. <span class="math math-sm">−<span class="frac"><span class="num">1</span><span class="den">36</span></span></span></button>
+          <button class="opt-btn" data-opt="D">D. <span class="math math-sm"><span class="frac"><span class="num">1</span><span class="den">12</span></span></span></button>
+        </div>
+        <div class="quiz-fb" id="fb7"></div>
+        <button class="exp-btn" onclick="toggleExp('exp7', this)">查看解析</button>
+        <div class="exp-body" id="exp7">
+          设 <span class="math math-sm"><i>u</i> = <i>x</i><sup>2</sup>+2<i>x</i>+6</span>，则 <span class="math math-sm"><i>du</i> = 2(<i>x</i>+1)<i>dx</i></span>。换限：<i>x</i>=0 时 <i>u</i>=6，<i>x</i>=1 时 <i>u</i>=9。原式 = <span class="math math-sm">(1/2)<span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>9</span><span>6</span></span></span><i>u</i><sup>−2</sup><i>du</i> = (1/2)[−1/<i>u</i>]<sub>6</sub><sup>9</sup> = (1/2)(1/6 − 1/9) = </span><strong>1/36</strong>，选 A。
+        </div>
+      </div>
+
+      <!-- 题 8 -->
+      <div class="quiz-card">
+        <div class="quiz-meta">原题 8 · 定积分换元（根号三角）</div>
+        <p class="quiz-q">求 <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>π²/4</span><span>π²/9</span></span></span><span class="frac"><span class="num">cos(<span class="sqrt-box"><span class="sqrt-rad">√</span><span class="sqrt-in"><i>x</i></span></span>)</span><span class="den"><span class="sqrt-box"><span class="sqrt-rad">√</span><span class="sqrt-in"><i>x</i></span></span></span></span> <i>dx</i></span>：</p>
+        <div class="quiz-opts" data-q="8" data-ans="D">
+          <button class="opt-btn" data-opt="A">A. <span class="math math-sm">1 − <span class="frac"><span class="num">√3</span><span class="den">2</span></span></span></button>
+          <button class="opt-btn" data-opt="B">B. <span class="math math-sm">2 + √3</span></button>
+          <button class="opt-btn" data-opt="C">C. <span class="math math-sm">1</span></button>
+          <button class="opt-btn" data-opt="D">D. <span class="math math-sm">2 − √3</span></button>
+        </div>
+        <div class="quiz-fb" id="fb8"></div>
+        <button class="exp-btn" onclick="toggleExp('exp8', this)">查看解析</button>
+        <div class="exp-body" id="exp8">
+          设 <span class="math math-sm"><i>u</i> = √<i>x</i></span>，则 <span class="math math-sm"><i>du</i> = <i>dx</i>/(2√<i>x</i>)</span>，所以 <span class="math math-sm"><i>dx</i>/√<i>x</i> = 2<i>du</i></span>。换限：<i>u</i> 从 π/3 到 π/2。原式 = <span class="math math-sm">2<span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>π/2</span><span>π/3</span></span></span>cos <i>u</i> <i>du</i> = 2(sin(π/2) − sin(π/3)) = 2(1 − √3/2) = </span><strong>2 − √3</strong>，选 D。
+        </div>
+      </div>
+
+      <div class="mod-footer">
+        <button class="done-btn" id="done4" onclick="toggleDone(4)">标记本节已掌握</button>
+      </div>
+    </article>
+
+    <!-- ========================================================================
+         模块 5（第 12 讲 · 5.5）：平均值、对称性与周期性
+         ======================================================================== -->
+    <article class="module-card" id="mod5" data-lec="l12">
+      <div class="mod-head">
+        <div>
+          <span class="mod-kicker g12">第 12 讲 · 5.5</span>
+          <h2 class="mod-title">平均值、对称性与周期性</h2>
+        </div>
+      </div>
+
+      <ul class="notes-list">
+        <li><strong>函数平均值（削峰填谷）</strong>：<span class="math math-sm"><i>f</i><sub>avg</sub> = <span class="frac"><span class="num">1</span><span class="den"><i>b</i> − <i>a</i></span></span><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span><i>b</i></span><span><i>a</i></span></span></span><i>f</i>(<i>x</i>)<i>dx</i></span>。几何上就是把曲边图形拍平，变成等宽等面积的矩形，其高度就是平均值。</li>
+        <li><strong>积分中值定理</strong>：只要 <i>f</i> 连续，区间内至少有一点 <i>c</i>，其高度刚好等于这个平均高度 <span class="math math-sm"><i>f</i>(<i>c</i>) = <i>f</i><sub>avg</sub></span>。</li>
+        <li><strong>对称区间 [−a, a] 必查奇偶性</strong>：奇函数直接等于 <strong>0</strong>；偶函数等于 <strong>2 倍半区间</strong>（算 0 到 <i>a</i> 再乘 2）。</li>
+        <li><strong>周期性</strong>：周期为 <i>p</i> 的函数，任何长度为 <i>p</i> 的区间上积分都相等，遇到 [0, 100π] 这种大区间直接算 1 个周期再乘以个数。</li>
+      </ul>
+
+      <!-- SVG 动画 5：削峰填谷平滑变形 -->
+      <div class="lab-box">
+        <div class="lab-bar">
+          <span class="lab-title">图解 5：f(x) = x² 在 [−3, 3] 上的“削峰填谷”</span>
+          <div class="lab-controls">
+            <button class="play-btn" id="play5" onclick="togglePlay(5)">▶ 播放</button>
+            <label class="slider-wrap">
+              拍平进度 <strong id="val5" style="color:var(--blue); min-width:38px;">0%</strong>
+              <input type="range" id="sl5" min="0" max="1" step="0.02" value="0" />
+            </label>
+          </div>
+        </div>
+        <div class="svg-frame">
+          <svg id="svg5" viewBox="0 0 560 240" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="readout-row">
+            <div class="readout"><span>总面积（保持不变）</span><strong style="color:var(--blue);">18.00</strong></div>
+            <div class="readout"><span>平均高度 y = 18 / 6</span><strong style="color:var(--green);">3.00</strong></div>
+            <div class="readout"><span>中值点 c (满足 c² = 3)</span><strong style="color:var(--amber);">c = ±√3 ≈ ±1.73</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 题 9 -->
+      <div class="quiz-card">
+        <div class="quiz-meta">原题 9 · 对称区间奇偶性秒杀</div>
+        <p class="quiz-q">求 <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>2</span><span>−2</span></span></span>(<i>x</i> sin<sup>4</sup><i>x</i> + <i>x</i><sup>3</sup> − <i>x</i><sup>4</sup>) <i>dx</i></span>：</p>
+        <div class="quiz-opts" data-q="9" data-ans="C">
+          <button class="opt-btn" data-opt="A">A. <span class="math math-sm">0</span></button>
+          <button class="opt-btn" data-opt="B">B. <span class="math math-sm"><span class="frac"><span class="num">64</span><span class="den">5</span></span></span></button>
+          <button class="opt-btn" data-opt="C">C. <span class="math math-sm">−<span class="frac"><span class="num">64</span><span class="den">5</span></span></span></button>
+          <button class="opt-btn" data-opt="D">D. <span class="math math-sm">−<span class="frac"><span class="num">32</span><span class="den">5</span></span></span></button>
+        </div>
+        <div class="quiz-fb" id="fb9"></div>
+        <button class="exp-btn" onclick="toggleExp('exp9', this)">查看解析</button>
+        <div class="exp-body" id="exp9">
+          区间 [−2, 2] 关于原点对称。<span class="math math-sm"><i>x</i> sin<sup>4</sup><i>x</i></span>（奇×偶=奇）和 <span class="math math-sm"><i>x</i><sup>3</sup></span>（奇）积分直接为 0。只剩偶函数 <span class="math math-sm">−<i>x</i><sup>4</sup></span>，算 0 到 2 再乘 2：<span class="math math-sm">−2<span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>2</span><span>0</span></span></span><i>x</i><sup>4</sup><i>dx</i> = −2·(32/5) = </span><strong>−64/5</strong>，选 C。
+        </div>
+      </div>
+
+      <!-- 题 10 -->
+      <div class="quiz-card">
+        <div class="quiz-meta">原题 10 · 周期性秒杀</div>
+        <p class="quiz-q">求 <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>100π</span><span>0</span></span></span>|sin <i>x</i>| <i>dx</i></span>：</p>
+        <div class="quiz-opts" data-q="10" data-ans="A">
+          <button class="opt-btn" data-opt="A">A. <span class="math math-sm">200</span></button>
+          <button class="opt-btn" data-opt="B">B. <span class="math math-sm">100</span></button>
+          <button class="opt-btn" data-opt="C">C. <span class="math math-sm">0</span></button>
+          <button class="opt-btn" data-opt="D">D. <span class="math math-sm">100π</span></button>
+        </div>
+        <div class="quiz-fb" id="fb10"></div>
+        <button class="exp-btn" onclick="toggleExp('exp10', this)">查看解析</button>
+        <div class="exp-body" id="exp10">
+          |sin <i>x</i>| 周期是 π，单个拱形 [0, π] 面积为 <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>π</span><span>0</span></span></span>sin <i>x</i> <i>dx</i> = 2</span>。100 个一模一样的拱形总面积 = 100 × 2 = <strong>200</strong>，选 A。
+        </div>
+      </div>
+
+      <div class="mod-footer">
+        <button class="done-btn" id="done5" onclick="toggleDone(5)">标记本节已掌握</button>
+      </div>
+    </article>
+
+    <!-- ========================================================================
+         模块 6（第 12 讲 · 7.1–7.2）：有理函数三板斧与分部积分 (ILPET)
+         ======================================================================== -->
+    <article class="module-card" id="mod6" data-lec="l12">
+      <div class="mod-head">
+        <div>
+          <span class="mod-kicker g12">第 12 讲 · 7.1–7.2</span>
+          <h2 class="mod-title">有理函数三板斧与分部积分 (ILPET)</h2>
+        </div>
+      </div>
+
+      <ul class="notes-list">
+        <li><strong>有理函数三板斧</strong>：① 分子次数 ≥ 分母 → 长除法拆多项式；② 分母能因式分解 → 裂项拆部分分式；③ 分母是拆不动的二次式 → 配方凑 <span class="math math-sm">(1/<i>a</i>)arctan(<i>u</i>/<i>a</i>)</span>。</li>
+        <li><strong>分部积分公式</strong>：<span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span><i>u dv</i> = <i>uv</i> − <span class="int-box"><span class="int-sym">∫</span></span><i>v du</i></span>。选谁当 <i>u</i> 严格按 <strong>ILPET</strong> 优先级（<strong>反三角 I &gt; 对数 L &gt; 幂函数 P &gt; 三角 T &gt; 指数 E</strong>），排在前面的当 <i>u</i>，剩下的塞进 <i>dv</i>。</li>
+        <li><strong>四类必考套路</strong>：常规型（<i>x</i> cos <i>x</i> / <i>x e</i>²ˣ）、隐形乘 1 型（ln <i>x</i> / arcsin <i>x</i>）、循环移项型（<i>e</i>ˣ sin <i>x</i> 分部两次解方程）、华里士点火公式（<span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>π/2</span><span>0</span></span></span>sin<sup><i>n</i></sup><i>x</i> <i>dx</i></span>）。</li>
+      </ul>
+
+      <!-- 互动实验 6：ILPET 分部积分拆解台 -->
+      <div class="lab-box">
+        <div class="lab-bar">
+          <span class="lab-title">互动拆解台：ILPET 分部积分四类经典题</span>
+          <div class="lab-controls">
+            <button class="seg-btn active" id="ilBtn0" onclick="setILPET(0)">∫ x cos x dx</button>
+            <button class="seg-btn" id="ilBtn1" onclick="setILPET(1)">∫ ln x dx</button>
+            <button class="seg-btn" id="ilBtn2" onclick="setILPET(2)">∫ x e²ˣ dx</button>
+            <button class="seg-btn" id="ilBtn3" onclick="setILPET(3)">∫ eˣ sin x dx</button>
+          </div>
+        </div>
+        <div class="ilpet-strip">
+          <div class="ilpet-cell" id="cell-I"><b>I</b>反三角</div>
+          <div class="ilpet-cell" id="cell-L"><b>L</b>对数</div>
+          <div class="ilpet-cell" id="cell-P"><b>P</b>幂函数</div>
+          <div class="ilpet-cell" id="cell-T"><b>T</b>三角</div>
+          <div class="ilpet-cell" id="cell-E"><b>E</b>指数</div>
+        </div>
+        <div class="ilpet-detail" id="ilpetOut"></div>
+      </div>
+
+      <!-- 题 11 -->
+      <div class="quiz-card">
+        <div class="quiz-meta">原题 11 · 分母配方凑 arctan</div>
+        <p class="quiz-q">求 <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span><span class="frac"><span class="num">7</span><span class="den"><i>x</i><sup>2</sup> − 6<i>x</i> + 25</span></span> <i>dx</i></span>：</p>
+        <div class="quiz-opts" data-q="11" data-ans="B">
+          <button class="opt-btn" data-opt="A">A. <span class="math math-sm">7 arctan(<span class="frac"><span class="num"><i>x</i>−3</span><span class="den">4</span></span>) + <i>C</i></span></button>
+          <button class="opt-btn" data-opt="B">B. <span class="math math-sm"><span class="frac"><span class="num">7</span><span class="den">4</span></span> arctan(<span class="frac"><span class="num"><i>x</i>−3</span><span class="den">4</span></span>) + <i>C</i></span></button>
+          <button class="opt-btn" data-opt="C">C. <span class="math math-sm"><span class="frac"><span class="num">7</span><span class="den">16</span></span> arctan(<span class="frac"><span class="num"><i>x</i>−3</span><span class="den">16</span></span>) + <i>C</i></span></button>
+          <button class="opt-btn" data-opt="D">D. <span class="math math-sm">7 ln|<i>x</i><sup>2</sup>−6<i>x</i>+25| + <i>C</i></span></button>
+        </div>
+        <div class="quiz-fb" id="fb11"></div>
+        <button class="exp-btn" onclick="toggleExp('exp11', this)">查看解析</button>
+        <div class="exp-body" id="exp11">
+          分母配成完全平方：<span class="math math-sm"><i>x</i><sup>2</sup>−6<i>x</i>+9+16 = (<i>x</i>−3)<sup>2</sup> + 4<sup>2</sup></span>。套用 <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span><i>du</i>/(<i>u</i><sup>2</sup>+<i>a</i><sup>2</sup>) = (1/<i>a</i>)arctan(<i>u</i>/<i>a</i>)+<i>C</i></span>（这里 <i>a</i>=4），得 <strong>(7/4) arctan((x − 3)/4) + C</strong>，选 B。
+        </div>
+      </div>
+
+      <!-- 题 12 -->
+      <div class="quiz-card">
+        <div class="quiz-meta">原题 12 · 定积分分部积分</div>
+        <p class="quiz-q">求 <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>2</span><span>1</span></span></span><i>x</i> ln <i>x</i> <i>dx</i></span>：</p>
+        <div class="quiz-opts" data-q="12" data-ans="A">
+          <button class="opt-btn" data-opt="A">A. <span class="math math-sm">2ln 2 − <span class="frac"><span class="num">3</span><span class="den">4</span></span></span></button>
+          <button class="opt-btn" data-opt="B">B. <span class="math math-sm">2ln 2 − 1</span></button>
+          <button class="opt-btn" data-opt="C">C. <span class="math math-sm">2ln 2 + <span class="frac"><span class="num">3</span><span class="den">4</span></span></span></button>
+          <button class="opt-btn" data-opt="D">D. <span class="math math-sm">4ln 2 − <span class="frac"><span class="num">3</span><span class="den">4</span></span></span></button>
+        </div>
+        <div class="quiz-fb" id="fb12"></div>
+        <button class="exp-btn" onclick="toggleExp('exp12', this)">查看解析</button>
+        <div class="exp-body" id="exp12">
+          按 ILPET，对数 L 在幂函数 P 前面，设 <span class="math math-sm"><i>u</i> = ln <i>x</i>, <i>dv</i> = <i>x dx</i></span>（则 <span class="math math-sm"><i>v</i> = <i>x</i><sup>2</sup>/2</span>）。原式 = <span class="math math-sm">[(<i>x</i><sup>2</sup>/2)ln <i>x</i>]<sub>1</sub><sup>2</sup> − <span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>2</span><span>1</span></span></span>(<i>x</i>/2)<i>dx</i> = 2ln 2 − [<i>x</i><sup>2</sup>/4]<sub>1</sub><sup>2</sup> = </span><strong>2ln 2 − 3/4</strong>，选 A。
+        </div>
+      </div>
+
+      <!-- 题 13 -->
+      <div class="quiz-card">
+        <div class="quiz-meta">原题 13 · 华里士点火公式</div>
+        <p class="quiz-q">用华里士公式求 <span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>π/2</span><span>0</span></span></span>sin<sup>7</sup><i>x</i> <i>dx</i></span>：</p>
+        <div class="quiz-opts" data-q="13" data-ans="C">
+          <button class="opt-btn" data-opt="A">A. <span class="math math-sm"><span class="frac"><span class="num">16π</span><span class="den">35</span></span></span></button>
+          <button class="opt-btn" data-opt="B">B. <span class="math math-sm"><span class="frac"><span class="num">8</span><span class="den">35</span></span></span></button>
+          <button class="opt-btn" data-opt="C">C. <span class="math math-sm"><span class="frac"><span class="num">16</span><span class="den">35</span></span></span></button>
+          <button class="opt-btn" data-opt="D">D. <span class="math math-sm"><span class="frac"><span class="num">35</span><span class="den">128</span></span></span></button>
+        </div>
+        <div class="quiz-fb" id="fb13"></div>
+        <button class="exp-btn" onclick="toggleExp('exp13', this)">查看解析</button>
+        <div class="exp-body" id="exp13">
+          7 是奇数：分母从 7 每次减 2 乘到 3，分子从 6 每次减 2 乘到 2，最后乘以 1。<span class="math math-sm">(6·4·2)/(7·5·3) · 1 = 48/105 = </span><strong>16/35</strong>，选 C。
+        </div>
+      </div>
+
+      <div class="mod-footer">
+        <button class="done-btn" id="done6" onclick="toggleDone(6)">标记本节已掌握</button>
+      </div>
+    </article>
+  </main>
+
+  <!-- 考前公式速查表弹窗 -->
+  <div class="modal-mask" id="sheetModal" onclick="if(event.target===this) closeSheet()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>考前公式速查表（Lecture 10–12）</h3>
+        <button class="close-x" onclick="closeSheet()" aria-label="关闭">×</button>
+      </div>
+
+      <div class="sheet-sec" style="margin-top:0;">一、常用积分表</div>
+      <div class="sheet-grid">
+        <div class="sheet-cell"><span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span><i>x</i><sup><i>r</i></sup><i>dx</i> = <span class="frac"><span class="num"><i>x</i><sup><i>r</i>+1</sup></span><span class="den"><i>r</i>+1</span></span>+<i>C</i></span></div>
+        <div class="sheet-cell"><span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span><span class="frac"><span class="num">1</span><span class="den"><i>x</i></span></span><i>dx</i> = ln|<i>x</i>|+<i>C</i></span></div>
+        <div class="sheet-cell"><span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span><i>e</i><sup><i>x</i></sup><i>dx</i> = <i>e</i><sup><i>x</i></sup>+<i>C</i></span></div>
+        <div class="sheet-cell"><span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span><i>a</i><sup><i>x</i></sup><i>dx</i> = <span class="frac"><span class="num"><i>a</i><sup><i>x</i></sup></span><span class="den">ln <i>a</i></span></span>+<i>C</i></span></div>
+        <div class="sheet-cell"><span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span>sin <i>x</i> <i>dx</i> = −cos <i>x</i>+<i>C</i></span></div>
+        <div class="sheet-cell"><span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span>cos <i>x</i> <i>dx</i> = sin <i>x</i>+<i>C</i></span></div>
+        <div class="sheet-cell"><span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span>sec<sup>2</sup><i>x</i> <i>dx</i> = tan <i>x</i>+<i>C</i></span></div>
+        <div class="sheet-cell"><span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span>tan <i>x</i> <i>dx</i> = ln|sec <i>x</i>|+<i>C</i></span></div>
+        <div class="sheet-cell"><span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span>sec <i>x</i> <i>dx</i> = ln|sec <i>x</i>+tan <i>x</i>|+<i>C</i></span></div>
+        <div class="sheet-cell"><span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span><span class="frac"><span class="num"><i>du</i></span><span class="den"><span class="sqrt-box"><span class="sqrt-rad">√</span><span class="sqrt-in"><i>a</i><sup>2</sup>−<i>u</i><sup>2</sup></span></span></span></span> = arcsin(<span class="frac"><span class="num"><i>u</i></span><span class="den"><i>a</i></span></span>)+<i>C</i></span></div>
+        <div class="sheet-cell"><span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span><span class="frac"><span class="num"><i>du</i></span><span class="den"><i>u</i><sup>2</sup>+<i>a</i><sup>2</sup></span></span> = <span class="frac"><span class="num">1</span><span class="den"><i>a</i></span></span>arctan(<span class="frac"><span class="num"><i>u</i></span><span class="den"><i>a</i></span></span>)+<i>C</i></span></div>
+        <div class="sheet-cell"><span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span></span>ln <i>x</i> <i>dx</i> = <i>x</i>ln <i>x</i>−<i>x</i>+<i>C</i></span></div>
+      </div>
+
+      <div class="sheet-sec">二、高频三角恒等式</div>
+      <div class="sheet-box">
+        • <span class="math math-sm">sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i> = 1</span> &nbsp;|&nbsp; <span class="math math-sm">1 + tan<sup>2</sup><i>x</i> = sec<sup>2</sup><i>x</i></span><br/>
+        • 降幂公式：<span class="math math-sm">sin<sup>2</sup><i>x</i> = <span class="frac"><span class="num">1 − cos 2<i>x</i></span><span class="den">2</span></span></span>，&nbsp;<span class="math math-sm">cos<sup>2</sup><i>x</i> = <span class="frac"><span class="num">1 + cos 2<i>x</i></span><span class="den">2</span></span></span>
+      </div>
+
+      <div class="sheet-sec">三、分部积分 ILPET 口诀 & 华里士公式</div>
+      <div class="sheet-box">
+        • <strong>ILPET 选 u 顺序：</strong>反三角 (I) &gt; 对数 (L) &gt; 幂函数 (P) &gt; 三角 (T) &gt; 指数 (E)。<br/>
+        • <strong>华里士公式</strong>（<span class="math math-sm"><span class="int-box"><span class="int-sym">∫</span><span class="int-lims"><span>π/2</span><span>0</span></span></span>sin<sup><i>n</i></sup><i>x</i> <i>dx</i></span> 或 <span class="math math-sm">cos<sup><i>n</i></sup><i>x</i></span>）：<br/>
+        &nbsp;&nbsp;偶数 <i>n</i>：<span class="math math-sm"><span class="frac"><span class="num">(<i>n</i>−1)(<i>n</i>−3)···1</span><span class="den"><i>n</i>(<i>n</i>−2)···2</span></span> · <span class="frac"><span class="num">π</span><span class="den">2</span></span></span>；&nbsp;
+        奇数 <i>n</i>：<span class="math math-sm"><span class="frac"><span class="num">(<i>n</i>−1)(<i>n</i>−3)···2</span><span class="den"><i>n</i>(<i>n</i>−2)···3</span></span> · 1</span>。
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. 状态管理：模块打卡、做题正确率、筛选与重置
+       ========================================================================== */
+    const TOTAL_MODS = 6;
+    const TOTAL_QS = 13;
+    let doneMods = new Set();
+    let quizResults = {};
+
+    try {
+      const d = JSON.parse(localStorage.getItem('calc_ta_done') || '[]');
+      if (Array.isArray(d)) d.forEach(x => doneMods.add(x));
+      const q = JSON.parse(localStorage.getItem('calc_ta_quiz') || '{}');
+      if (q && typeof q === 'object') quizResults = q;
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem('calc_ta_done', JSON.stringify([...doneMods]));
+        localStorage.setItem('calc_ta_quiz', JSON.stringify(quizResults));
+      } catch (e) {}
+    }
+
+    function updateStats() {
+      document.getElementById('progStat').textContent = `${doneMods.size}/${TOTAL_MODS}`;
+      const correctCount = Object.values(quizResults).filter(Boolean).length;
+      document.getElementById('accStat').textContent = `${correctCount}/${TOTAL_QS}`;
+
+      for (let i = 1; i <= TOTAL_MODS; i++) {
+        const isDone = doneMods.has(i);
+        document.getElementById('mod' + i).classList.toggle('done', isDone);
+        const btn = document.getElementById('done' + i);
+        btn.classList.toggle('checked', isDone);
+        btn.textContent = isDone ? '✓ 已掌握（点击取消）' : '标记本节已掌握';
+      }
+    }
+
+    function toggleDone(id) {
+      if (doneMods.has(id)) doneMods.delete(id);
+      else doneMods.add(id);
+      saveState();
+      updateStats();
+    }
+
+    function resetAll() {
+      doneMods.clear();
+      quizResults = {};
+      saveState();
+      document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      document.querySelectorAll('.quiz-fb').forEach(f => { f.textContent = ''; f.className = 'quiz-fb'; });
+      document.querySelectorAll('.exp-body').forEach(e => e.classList.remove('open'));
+      document.querySelectorAll('.exp-btn').forEach(b => b.textContent = '查看解析');
+      updateStats();
+    }
+
+    function filterMods(lec) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.f === lec));
+      document.querySelectorAll('.module-card').forEach(card => {
+        card.classList.toggle('hidden-mod', !(lec === 'all' || card.dataset.lec === lec));
+      });
+    }
+
+    function openSheet() { document.getElementById('sheetModal').classList.add('open'); }
+    function closeSheet() { document.getElementById('sheetModal').classList.remove('open'); }
+
+    // 绑定所有单选题
+    document.querySelectorAll('.quiz-opts').forEach(group => {
+      const qid = group.dataset.q;
+      const ans = group.dataset.ans;
+      const fb = document.getElementById('fb' + qid);
+      group.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+          const ok = btn.dataset.opt === ans;
+          btn.classList.add(ok ? 'correct' : 'wrong');
+          fb.textContent = ok ? '答对了。' : '选错了，点下方「查看解析」核对一下步骤。';
+          fb.className = 'quiz-fb ' + (ok ? 'ok' : 'err');
+          quizResults[qid] = ok;
+          saveState();
+          updateStats();
+        });
+      });
+    });
+
+    function toggleExp(id, btn) {
+      const el = document.getElementById(id);
+      const open = el.classList.toggle('open');
+      btn.textContent = open ? '收起解析' : '查看解析';
+    }
+
+    /* ==========================================================================
+       2. 统一动画控制器（支持 5 个 SVG 动画独立播放/暂停）
+       ========================================================================== */
+    const animState = {
+      1: { playing: false, dir: 1, raf: null },
+      2: { playing: false, dir: 1, raf: null, tick: 0 },
+      3: { playing: false, dir: 1, raf: null },
+      4: { playing: false, dir: 1, raf: null },
+      5: { playing: false, dir: 1, raf: null }
+    };
+
+    function togglePlay(id) {
+      const st = animState[id];
+      const btn = document.getElementById('play' + id);
+      st.playing = !st.playing;
+      btn.classList.toggle('playing', st.playing);
+      btn.textContent = st.playing ? '❚❚ 暂停' : '▶ 播放';
+      if (st.playing) runAnim(id);
+      else if (st.raf) cancelAnimationFrame(st.raf);
+    }
+
+    function stopPlay(id) {
+      const st = animState[id];
+      if (!st.playing) return;
+      st.playing = false;
+      if (st.raf) cancelAnimationFrame(st.raf);
+      const btn = document.getElementById('play' + id);
+      btn.classList.remove('playing');
+      btn.textContent = '▶ 播放';
+    }
+
+    function runAnim(id) {
+      const st = animState[id];
+      if (!st.playing) return;
+
+      if (id === 1) {
+        const sl = document.getElementById('sl1');
+        let v = parseFloat(sl.value) + st.dir * 0.08;
+        if (v >= 4) { v = 4; st.dir = -1; }
+        if (v <= -4) { v = -4; st.dir = 1; }
+        sl.value = v.toFixed(1);
+        drawSVG1();
+      } else if (id === 2) {
+        st.tick++;
+        if (st.tick % 6 === 0) {
+          const sl = document.getElementById('sl2');
+          let v = parseInt(sl.value, 10) + 1;
+          if (v > 40) v = 2;
+          sl.value = v;
+          drawSVG2();
+        }
+      } else if (id === 3) {
+        const sl = document.getElementById('sl3');
+        let v = parseFloat(sl.value) + 0.05;
+        if (v > 6.2832) v = 0;
+        sl.value = v.toFixed(2);
+        drawSVG3();
+      } else if (id === 4) {
+        const sl = document.getElementById('sl4');
+        let v = parseFloat(sl.value) + 0.025;
+        if (v > 2.8) v = 0.2;
+        sl.value = v.toFixed(2);
+        drawSVG4();
+      } else if (id === 5) {
+        const sl = document.getElementById('sl5');
+        let v = parseFloat(sl.value) + st.dir * 0.015;
+        if (v >= 1) { v = 1; st.dir = -1; }
+        if (v <= 0) { v = 0; st.dir = 1; }
+        sl.value = v.toFixed(2);
+        drawSVG5();
+      }
+
+      st.raf = requestAnimationFrame(() => runAnim(id));
+    }
+
+    /* ==========================================================================
+       3. SVG 动画 1：F(x) = x^2 + C 切线斜率不变
+       ========================================================================== */
+    const sl1 = document.getElementById('sl1');
+    function drawSVG1() {
+      const C = parseFloat(sl1.value);
+      const svg = document.getElementById('svg1');
+      const toX = x => 40 + ((x + 3) / 6) * 480;
+      const toY = y => 215 - ((y + 5) / 14) * 190;
+
+      const curve = cVal => {
+        let pts = [];
+        for (let i = 0; i <= 70; i++) {
+          const x = -3 + (i / 70) * 6;
+          const y = x * x + cVal;
+          if (y >= -5.5 && y <= 9.5) pts.push(`${toX(x).toFixed(1)},${toY(y).toFixed(1)}`);
+        }
+        return pts.join(' ');
+      };
+
+      const y1 = 1 + C;
+      svg.innerHTML = `
+        <line x1="40" y1="${toY(0)}" x2="520" y2="${toY(0)}" stroke="#9CA3AF" stroke-width="1.2" />
+        <line x1="${toX(0)}" y1="20" x2="${toX(0)}" y2="220" stroke="#9CA3AF" stroke-width="1.2" />
+        <polyline fill="none" stroke="#E5E7EB" stroke-width="1.4" stroke-dasharray="4,4" points="${curve(3)}" />
+        <polyline fill="none" stroke="#E5E7EB" stroke-width="1.4" stroke-dasharray="4,4" points="${curve(0)}" />
+        <polyline fill="none" stroke="#E5E7EB" stroke-width="1.4" stroke-dasharray="4,4" points="${curve(-3)}" />
+        <polyline fill="none" stroke="#1D4ED8" stroke-width="2.8" points="${curve(C)}" />
+        <line x1="${toX(1 - 1.1)}" y1="${toY(y1 - 2.2)}" x2="${toX(1 + 1.1)}" y2="${toY(y1 + 2.2)}" stroke="#B45309" stroke-width="2.6" />
+        <circle cx="${toX(1)}" cy="${toY(y1)}" r="5" fill="#B45309" stroke="#FFFFFF" stroke-width="2" />
+        <text x="${toX(1)+10}" y="${toY(y1)-8}" font-size="12.5" font-weight="700" fill="#B45309">斜率 = 2</text>
+      `;
+      document.getElementById('val1').textContent = (C >= 0 ? '+' : '') + C.toFixed(1);
+      document.getElementById('eq1').textContent = `F(x) = x² ${C >= 0 ? '+ ' : '− '}${Math.abs(C).toFixed(1)}`;
+    }
+    sl1.addEventListener('input', () => { stopPlay(1); drawSVG1(); });
+
+    /* ==========================================================================
+       4. SVG 动画 2：黎曼和逼近 y = x^2 on [0, 2]
+       ========================================================================== */
+    const sl2 = document.getElementById('sl2');
+    let rSide = 'left';
+    function setRiemannSide(s) {
+      rSide = s;
+      document.getElementById('m2L').classList.toggle('active', s === 'left');
+      document.getElementById('m2R').classList.toggle('active', s === 'right');
+      drawSVG2();
+    }
+
+    function drawSVG2() {
+      const n = parseInt(sl2.value, 10);
+      const svg = document.getElementById('svg2');
+      const toX = x => 50 + (x / 2.2) * 470;
+      const toY = y => 210 - (y / 4.4) * 185;
+      const dx = 2 / n;
+      let rects = '', sum = 0;
+
+      for (let i = 0; i < n; i++) {
+        const x0 = i * dx, x1 = (i + 1) * dx;
+        const yv = Math.pow(rSide === 'left' ? x0 : x1, 2);
+        sum += yv * dx;
+        const rx = toX(x0), rw = toX(x1) - rx, ry = toY(yv), rh = toY(0) - ry;
+        rects += `<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" fill="rgba(29,78,216,0.18)" stroke="#1D4ED8" stroke-width="${n > 22 ? 0.6 : 1.1}" />`;
+      }
+
+      let pts = [];
+      for (let i = 0; i <= 70; i++) {
+        const x = (i / 70) * 2.08;
+        pts.push(`${toX(x).toFixed(1)},${toY(x * x).toFixed(1)}`);
+      }
+
+      svg.innerHTML = `
+        ${rects}
+        <line x1="40" y1="${toY(0)}" x2="530" y2="${toY(0)}" stroke="#6B7280" stroke-width="1.3" />
+        <line x1="${toX(0)}" y1="18" x2="${toX(0)}" y2="218" stroke="#6B7280" stroke-width="1.3" />
+        <polyline fill="none" stroke="#1F2933" stroke-width="2.6" points="${pts.join(' ')}" />
+        <text x="${toX(0)-10}" y="228" font-size="12" fill="#6B7280">0</text>
+        <text x="${toX(1)-3}" y="228" font-size="12" fill="#6B7280">1</text>
+        <text x="${toX(2)-3}" y="228" font-size="12" fill="#6B7280">2</text>
+      `;
+
+      document.getElementById('val2').textContent = n;
+      document.getElementById('rSum').textContent = sum.toFixed(4);
+      document.getElementById('rErr').textContent = Math.abs(sum - 8 / 3).toFixed(4);
+    }
+    sl2.addEventListener('input', () => { stopPlay(2); drawSVG2(); });
+
+    /* ==========================================================================
+       5. SVG 动画 3：有向面积 sin(x) on [0, 2π]
+       ========================================================================== */
+    const sl3 = document.getElementById('sl3');
+    function drawSVG3() {
+      const b = parseFloat(sl3.value);
+      const svg = document.getElementById('svg3');
+      const toX = x => 45 + (x / (2 * Math.PI + 0.3)) * 480;
+      const toY = y => 110 - y * 82;
+
+      // 正面积路径 [0, min(b, pi)]
+      let posPts = [`${toX(0)},${toY(0)}`];
+      const bPos = Math.min(b, Math.PI);
+      for (let i = 0; i <= 50; i++) {
+        const x = (i / 50) * bPos;
+        posPts.push(`${toX(x).toFixed(1)},${toY(Math.sin(x)).toFixed(1)}`);
+      }
+      posPts.push(`${toX(bPos).toFixed(1)},${toY(0)}`);
+
+      // 负面积路径 [pi, b]
+      let negSvg = '';
+      if (b > Math.PI) {
+        let negPts = [`${toX(Math.PI)},${toY(0)}`];
+        for (let i = 0; i <= 50; i++) {
+          const x = Math.PI + (i / 50) * (b - Math.PI);
+          negPts.push(`${toX(x).toFixed(1)},${toY(Math.sin(x)).toFixed(1)}`);
+        }
+        negPts.push(`${toX(b).toFixed(1)},${toY(0)}`);
+        negSvg = `<polygon points="${negPts.join(' ')}" fill="rgba(185,28,28,0.22)" />`;
+      }
+
+      let fullCurve = [];
+      for (let i = 0; i <= 90; i++) {
+        const x = (i / 90) * 2 * Math.PI;
+        fullCurve.push(`${toX(x).toFixed(1)},${toY(Math.sin(x)).toFixed(1)}`);
+      }
+
+      svg.innerHTML = `
+        <polygon points="${posPts.join(' ')}" fill="rgba(29,78,216,0.22)" />
+        ${negSvg}
+        <line x1="35" y1="${toY(0)}" x2="530" y2="${toY(0)}" stroke="#6B7280" stroke-width="1.3" />
+        <line x1="${toX(0)}" y1="20" x2="${toX(0)}" y2="200" stroke="#6B7280" stroke-width="1.3" />
+        <polyline fill="none" stroke="#1F2933" stroke-width="2.4" points="${fullCurve.join(' ')}" />
+        <line x1="${toX(b)}" y1="24" x2="${toX(b)}" y2="196" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="4,3" />
+        <text x="${toX(Math.PI)-4}" y="${toY(0)+16}" font-size="12" fill="#6B7280">π</text>
+        <text x="${toX(2*Math.PI)-8}" y="${toY(0)+16}" font-size="12" fill="#6B7280">2π</text>
+      `;
+
+      const pos = b <= Math.PI ? (1 - Math.cos(b)) : 2;
+      const neg = b <= Math.PI ? 0 : (1 + Math.cos(b));
+      document.getElementById('val3').textContent = (b / Math.PI).toFixed(2) + 'π';
+      document.getElementById('sPos').textContent = '+' + pos.toFixed(3);
+      document.getElementById('sNeg').textContent = '−' + neg.toFixed(3);
+      document.getElementById('sNet').textContent = (pos - neg).toFixed(3);
+    }
+    sl3.addEventListener('input', () => { stopPlay(3); drawSVG3(); });
+
+    /* ==========================================================================
+       6. SVG 动画 4：FFTC 面积累积扫描仪
+       ========================================================================== */
+    const sl4 = document.getElementById('sl4');
+    function drawSVG4() {
+      const x = parseFloat(sl4.value);
+      const svg = document.getElementById('svg4');
+      const f = t => 1.15 + 0.55 * Math.sin(1.6 * t);
+      const toX = t => 45 + (t / 3.1) * 480;
+      const toY = y => 200 - (y / 2.1) * 170;
+
+      let areaPts = [`${toX(0)},${toY(0)}`];
+      for (let i = 0; i <= 60; i++) {
+        const t = (i / 60) * x;
+        areaPts.push(`${toX(t).toFixed(1)},${toY(f(t)).toFixed(1)}`);
+      }
+      areaPts.push(`${toX(x).toFixed(1)},${toY(0)}`);
+
+      let curvePts = [];
+      for (let i = 0; i <= 80; i++) {
+        const t = (i / 80) * 3.0;
+        curvePts.push(`${toX(t).toFixed(1)},${toY(f(t)).toFixed(1)}`);
+      }
+
+      const hVal = f(x);
+      const dxW = toX(x + 0.12) - toX(x);
+
+      svg.innerHTML = `
+        <polygon points="${areaPts.join(' ')}" fill="rgba(29,78,216,0.16)" />
+        <rect x="${toX(x).toFixed(1)}" y="${toY(hVal).toFixed(1)}" width="${dxW.toFixed(1)}" height="${(toY(0)-toY(hVal)).toFixed(1)}" fill="rgba(180,83,9,0.38)" stroke="#B45309" stroke-width="1.4" />
+        <line x1="35" y1="${toY(0)}" x2="530" y2="${toY(0)}" stroke="#6B7280" stroke-width="1.3" />
+        <line x1="${toX(0)}" y1="20" x2="${toX(0)}" y2="208" stroke="#6B7280" stroke-width="1.3" />
+        <polyline fill="none" stroke="#1F2933" stroke-width="2.5" points="${curvePts.join(' ')}" />
+        <circle cx="${toX(x)}" cy="${toY(hVal)}" r="4.5" fill="#B45309" />
+        <text x="${toX(x)+dxW+6}" y="${toY(hVal)+4}" font-size="12.5" font-weight="700" fill="#B45309">高 f(x)=${hVal.toFixed(2)}</text>
+        <text x="${toX(x)-3}" y="218" font-size="12" font-weight="700" fill="#1D4ED8">x</text>
+      `;
+
+      document.getElementById('val4').textContent = x.toFixed(2);
+      document.getElementById('f4H').textContent = hVal.toFixed(2);
+    }
+    sl4.addEventListener('input', () => { stopPlay(4); drawSVG4(); });
+
+    /* ==========================================================================
+       7. SVG 动画 5：削峰填谷变形（f(x) = x^2 拍平到 y = 3）
+       ========================================================================== */
+    const sl5 = document.getElementById('sl5');
+    function drawSVG5() {
+      const t = parseFloat(sl5.value);
+      const svg = document.getElementById('svg5');
+      const toX = x => 50 + ((x + 3.4) / 6.8) * 460;
+      const toY = y => 210 - (y / 9.8) * 185;
+      const s3 = Math.sqrt(3);
+
+      let poly = [`${toX(-3)},${toY(0)}`];
+      let orig = [];
+      for (let i = 0; i <= 80; i++) {
+        const x = -3 + (i / 80) * 6;
+        const yOrig = x * x;
+        const yMorph = (1 - t) * yOrig + t * 3;
+        poly.push(`${toX(x).toFixed(1)},${toY(yMorph).toFixed(1)}`);
+        orig.push(`${toX(x).toFixed(1)},${toY(yOrig).toFixed(1)}`);
+      }
+      poly.push(`${toX(3)},${toY(0)}`);
+
+      svg.innerHTML = `
+        <polygon points="${poly.join(' ')}" fill="rgba(4,120,87,0.2)" stroke="#047857" stroke-width="2.4" />
+        <polyline fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="4,4" points="${orig.join(' ')}" />
+        <line x1="${toX(-3)}" y1="${toY(3)}" x2="${toX(3)}" y2="${toY(3)}" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="5,4" />
+        <line x1="40" y1="${toY(0)}" x2="520" y2="${toY(0)}" stroke="#6B7280" stroke-width="1.3" />
+        <line x1="${toX(0)}" y1="18" x2="${toX(0)}" y2="218" stroke="#6B7280" stroke-width="1.3" />
+        <circle cx="${toX(-s3)}" cy="${toY(3)}" r="4.5" fill="#B45309" />
+        <circle cx="${toX(s3)}" cy="${toY(3)}" r="4.5" fill="#B45309" />
+        <text x="${toX(-s3)-18}" y="228" font-size="12" font-weight="700" fill="#B45309">−√3</text>
+        <text x="${toX(s3)-8}" y="228" font-size="12" font-weight="700" fill="#B45309">√3</text>
+        <text x="${toX(3)+6}" y="${toY(3)+4}" font-size="12" font-weight="700" fill="#1D4ED8">y = 3</text>
+      `;
+
+      document.getElementById('val5').textContent = Math.round(t * 100) + '%';
+    }
+    sl5.addEventListener('input', () => { stopPlay(5); drawSVG5(); });
+
+    /* ==========================================================================
+       8. 互动拆解台：ILPET 分部积分
+       ========================================================================== */
+    const ILPET_CASES = [
+      {
+        u: 'P', dv: 'T',
+        reason: '幂函数 (P) 排在三角函数 (T) 前面，所以选 x 当 u，求导一次就降成 1。',
+        uExpr: 'u = x', dvExpr: 'dv = cos x dx', duExpr: 'du = dx', vExpr: 'v = sin x',
+        steps: '∫ x cos x dx = x sin x − ∫ sin x dx = <strong>x sin x + cos x + C</strong>'
+      },
+      {
+        u: 'L', dv: 'P',
+        reason: '单个 ln x 藏着一个“隐形乘 1”：ln x · 1。对数 (L) 排在常数 (P) 前面。',
+        uExpr: 'u = ln x', dvExpr: 'dv = 1 dx', duExpr: 'du = (1/x) dx', vExpr: 'v = x',
+        steps: '∫ ln x dx = x ln x − ∫ x · (1/x) dx = <strong>x ln x − x + C</strong>'
+      },
+      {
+        u: 'P', dv: 'E',
+        reason: '幂函数 (P) 排在指数函数 (E) 前面，e²ˣ 积分很容易，所以塞进 dv。',
+        uExpr: 'u = x', dvExpr: 'dv = e²ˣ dx', duExpr: 'du = dx', vExpr: 'v = (1/2)e²ˣ',
+        steps: '∫ x e²ˣ dx = (1/2)x e²ˣ − (1/2)∫ e²ˣ dx = <strong>(1/2)x e²ˣ − (1/4)e²ˣ + C</strong>'
+      },
+      {
+        u: 'T', dv: 'E',
+        reason: '三角 (T) 和指数 (E) 怎么求导都不会消失，连续分部两次后会回到原式 I，移项解方程即可。',
+        uExpr: 'u = sin x', dvExpr: 'dv = eˣ dx', duExpr: 'du = cos x dx', vExpr: 'v = eˣ',
+        steps: 'I = eˣ sin x − (eˣ cos x + I) ⇒ 2I = eˣ(sin x − cos x) ⇒ <strong>I = (1/2)eˣ(sin x − cos x) + C</strong>'
+      }
+    ];
+
+    function setILPET(idx) {
+      for (let i = 0; i < 4; i++) document.getElementById('ilBtn' + i).classList.toggle('active', i === idx);
+      const c = ILPET_CASES[idx];
+      ['I', 'L', 'P', 'T', 'E'].forEach(k => {
+        const el = document.getElementById('cell-' + k);
+        el.classList.remove('is-u', 'is-dv');
+        if (k === c.u) el.classList.add('is-u');
+        if (k === c.dv) el.classList.add('is-dv');
+      });
+      document.getElementById('ilpetOut').innerHTML = `
+        <div style="margin-bottom:8px; color:var(--ink-sec);"><strong>选法理由：</strong>${c.reason}</div>
+        <div class="ilpet-grid">
+          <div class="ilpet-kv" style="border-left:3px solid var(--blue);"><strong>${c.uExpr}</strong> &nbsp;→&nbsp; ${c.duExpr}</div>
+          <div class="ilpet-kv" style="border-left:3px solid var(--amber);"><strong>${c.dvExpr}</strong> &nbsp;→&nbsp; ${c.vExpr}</div>
+        </div>
+        <div style="padding-top:6px;">${c.steps}</div>
+      `;
+    }
+
+    /* ==========================================================================
+       9. 初始化渲染
+       ========================================================================== */
+    window.addEventListener('load', () => {
+      updateStats();
+      drawSVG1();
+      drawSVG2();
+      drawSVG3();
+      drawSVG4();
+      drawSVG5();
+      setILPET(0);
+    });
+  </script>
+</body>
+</html>
